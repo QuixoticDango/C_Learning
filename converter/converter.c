@@ -4,6 +4,7 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <math.h>
+#include <string.h>
 
 const double m_k_conv_factor = 1.609344;
 
@@ -71,6 +72,22 @@ bool parse_double(const char *text, double *d) {
     return true;
 }
 
+enum result {SUCCESS, TOO_LONG, END_OF_INPUT};
+
+enum result read_line(char *line, size_t size) {
+    if (fgets(line, (int)size, stdin) == NULL) {
+        return END_OF_INPUT;
+    }
+    if (strchr(line, '\n') == NULL) {
+        int ch = getchar();
+        while (ch != EOF && ch != '\n') {
+            ch = getchar();
+        }
+        return TOO_LONG;
+    }
+    return SUCCESS;
+}
+
 void run_tests(void) {
     assert(is_close_enough(c_to_f(0.0), 32.0));
     assert(is_close_enough(f_to_c(98.6), 37.0));
@@ -95,15 +112,27 @@ void run_tests(void) {
     assert(!parse_double("abc\n", &val));
     assert(!parse_double("inf\n", &val));
     assert(!parse_double("nan\n", &val));
+    assert(!parse_double("42 \n", &val));
     assert(val == -500000.0);
-    // val = 20.0;
-    // double original_val = val;
-    // parse_double("5e-4.5\n", &val);
-    // parse_double("1e999\n", &val);
-    // assert(val == original_val);
 }
 
 int main(void) {
     run_tests();
+    char text[10];
+    enum result r = SUCCESS;
+    while (r != END_OF_INPUT) {
+        r = read_line(text, sizeof(text));
+        switch (r) {
+            case SUCCESS:
+                printf("Success\n");
+                break;
+            case TOO_LONG:
+                printf("Too long\n");
+                break;
+            case END_OF_INPUT:
+                printf("End of input\n");
+                break;
+        }
+    }
     return 0;
 }
