@@ -133,7 +133,6 @@ int main(void) {
         if (r == SUCCESS) {
             if (input[1] == '\n') {
                 double user_entry;
-                bool is_valid_entry = false;
                 if (input[0] >= '1' && input[0] <= '4') {
                     if (get_value(&user_entry)) {
                         switch (input[0]) {
@@ -157,13 +156,10 @@ int main(void) {
                         } else {
                             exit_loop = true;
                         }
+                } else if (input[0] == '5') {
+                    printf("You chose 5: Quit\nGoodbye.\n");
                 } else {
-                    if (input[0] == '5') {
-                        printf("You chose 5: Quit\nGoodbye.\n");
-                        exit_loop = true;
-                    } else {
-                        printf("Not a menu option.\n");
-                    }
+                    printf("Not a menu option.\n");
                 }
             } else {
                 printf("Not a menu option.\n");
