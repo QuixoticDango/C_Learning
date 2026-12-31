@@ -133,22 +133,26 @@ int main(void) {
         if (r == SUCCESS) {
             if (input[1] == '\n') {
                 double user_entry;
-                if (get_value(&user_entry)) {
+                bool is_valid_entry = false;
+                if (input[0] >= '1' && input[0] <= '4') {
+                    is_valid_entry = get_value(&user_entry);
+                }
+                if (is_valid_entry || (input[0] >= '5' && input[0] <= '9')) {
                     switch (input[0]) {
                         case '1':
-                            printf("You chose 1: Celsius to Fahrenheit and entered %lf.\n", user_entry);
+                            printf("You chose 1: Celsius to Fahrenheit and entered %.2lf.\n", user_entry);
                             printf("%.2lf°C is %.2lf°F.\n", user_entry, c_to_f(user_entry));
                             break;
                         case '2':
-                            printf("You chose 2: Fahrenheit to Celsius and entered %lf.\n", user_entry);
+                            printf("You chose 2: Fahrenheit to Celsius and entered %.2lf.\n", user_entry);
                             printf("%.2lf°F is %.2lf°C.\n", user_entry, f_to_c(user_entry));
                             break;
                         case '3':
-                            printf("You chose 3: Kilometers to miles and entered %lf.\n", user_entry);
+                            printf("You chose 3: Kilometers to miles and entered %.2lf.\n", user_entry);
                             printf("%.2lf km is %.2lf mi.\n", user_entry, k_to_m(user_entry));
                             break;
                         case '4':
-                            printf("You chose 4: Miles to kilometers and entered %lf.\n", user_entry);
+                            printf("You chose 4: Miles to kilometers and entered %.2lf.\n", user_entry);
                             printf("%.2lf mi is %.2lf km.\n", user_entry, m_to_k(user_entry));
                             break;
                         case '5':
