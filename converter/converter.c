@@ -158,6 +158,7 @@ int main(void) {
                         }
                 } else if (input[0] == '5') {
                     printf("You chose 5: Quit\nGoodbye.\n");
+                    exit_loop = true;
                 } else {
                     printf("Not a menu option.\n");
                 }
