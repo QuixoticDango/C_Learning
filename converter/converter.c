@@ -8,56 +8,75 @@
 
 const double m_k_conv_factor = 1.609344;
 
-double c_to_f(double c) {
+double c_to_f(double c)
+{
     return c * 9.0 / 5.0 + 32.0;
 }
 
-double f_to_c(double f) {
+double f_to_c(double f)
+{
     return (f - 32.0) * 5.0 / 9.0;
 }
 
-double k_to_m(double k) {
+double k_to_m(double k)
+{
     return k / m_k_conv_factor;
 }
 
-double m_to_k(double m) {
+double m_to_k(double m)
+{
     return m * m_k_conv_factor;
 }
 
-bool is_close_enough(double actual, double expected) {
+bool is_close_enough(double actual, double expected)
+{
     double tol = 0.000001;
-    if (fabs(actual - expected) < tol) {
+    if (fabs(actual - expected) < tol)
+    {
         return true;
     }
     return false;
 }
 
-bool parse_double(const char *text, double *d) {
+bool parse_double(const char *text, double *d)
+{
     char *end;
     errno = 0;
     double val = strtod(text, &end);
-    if (!(*end == '\n' || *end == '\0') || end == text) {
+    if (!(*end == '\n' || *end == '\0') || end == text)
+    {
         return false;
     }
-    if (errno == ERANGE) {
+    if (errno == ERANGE)
+    {
         return false;
     }
-    if (!isfinite(val)) {
+    if (!isfinite(val))
+    {
         return false;
     }
     *d = val;
     return true;
 }
 
-enum result {SUCCESS, TOO_LONG, END_OF_INPUT};
+enum result
+{
+    SUCCESS,
+    TOO_LONG,
+    END_OF_INPUT
+};
 
-enum result read_line(char *line, size_t size) {
-    if (fgets(line, (int)size, stdin) == NULL) {
+enum result read_line(char *line, size_t size)
+{
+    if (fgets(line, (int)size, stdin) == NULL)
+    {
         return END_OF_INPUT;
     }
-    if (strchr(line, '\n') == NULL) {
+    if (strchr(line, '\n') == NULL)
+    {
         int ch = getchar();
-        while (ch != EOF && ch != '\n') {
+        while (ch != EOF && ch != '\n')
+        {
             ch = getchar();
         }
         return TOO_LONG;
@@ -65,14 +84,18 @@ enum result read_line(char *line, size_t size) {
     return SUCCESS;
 }
 
-bool get_value(double *num) {
+bool get_value(double *num)
+{
     char value[100];
-    while (true) {
+    while (true)
+    {
         printf("Enter the value to be converted: ");
         enum result r = read_line(value, sizeof(value));
-        switch (r) {
+        switch (r)
+        {
         case SUCCESS:
-            if (parse_double(value, num)) {
+            if (parse_double(value, num))
+            {
                 return true;
             }
             printf("Invalid entry.\n");
@@ -89,7 +112,8 @@ bool get_value(double *num) {
     }
 }
 
-void run_tests(void) {
+void run_tests(void)
+{
     assert(is_close_enough(c_to_f(0.0), 32.0));
     assert(is_close_enough(f_to_c(98.6), 37.0));
     assert(is_close_enough(c_to_f(-40.0), -40.0));
@@ -117,11 +141,13 @@ void run_tests(void) {
     assert(val == -500000.0);
 }
 
-int main(void) {
+int main(void)
+{
     run_tests();
 
     char input[100];
-    while (true) {
+    while (true)
+    {
         printf("What do you want to convert?\n");
         printf("1: Celsius to Fahrenheit\n");
         printf("2: Fahrenheit to Celsius\n");
@@ -130,50 +156,66 @@ int main(void) {
         printf("5: Quit\n");
         enum result r = read_line(input, sizeof(input));
         bool exit_loop = false;
-        if (r == SUCCESS) {
-            if (input[1] == '\n') {
+        if (r == SUCCESS)
+        {
+            if (input[1] == '\n')
+            {
                 double user_entry;
-                if (input[0] >= '1' && input[0] <= '4') {
-                    if (get_value(&user_entry)) {
-                        switch (input[0]) {
-                            case '1':
-                                printf("You chose 1: Celsius to Fahrenheit and entered %.2lf.\n", user_entry);
-                                printf("%.2lf°C is %.2lf°F.\n", user_entry, c_to_f(user_entry));
-                                break;
-                            case '2':
-                                printf("You chose 2: Fahrenheit to Celsius and entered %.2lf.\n", user_entry);
-                                printf("%.2lf°F is %.2lf°C.\n", user_entry, f_to_c(user_entry));
-                                break;
-                            case '3':
-                                printf("You chose 3: Kilometers to miles and entered %.2lf.\n", user_entry);
-                                printf("%.2lf km is %.2lf mi.\n", user_entry, k_to_m(user_entry));
-                                break;
-                            case '4':
-                                printf("You chose 4: Miles to kilometers and entered %.2lf.\n", user_entry);
-                                printf("%.2lf mi is %.2lf km.\n", user_entry, m_to_k(user_entry));
-                                break;
-                            }
-                        } else {
-                            exit_loop = true;
+                if (input[0] >= '1' && input[0] <= '4')
+                {
+                    if (get_value(&user_entry))
+                    {
+                        switch (input[0])
+                        {
+                        case '1':
+                            printf("You chose 1: Celsius to Fahrenheit and entered %.2lf.\n", user_entry);
+                            printf("%.2lf°C is %.2lf°F.\n", user_entry, c_to_f(user_entry));
+                            break;
+                        case '2':
+                            printf("You chose 2: Fahrenheit to Celsius and entered %.2lf.\n", user_entry);
+                            printf("%.2lf°F is %.2lf°C.\n", user_entry, f_to_c(user_entry));
+                            break;
+                        case '3':
+                            printf("You chose 3: Kilometers to miles and entered %.2lf.\n", user_entry);
+                            printf("%.2lf km is %.2lf mi.\n", user_entry, k_to_m(user_entry));
+                            break;
+                        case '4':
+                            printf("You chose 4: Miles to kilometers and entered %.2lf.\n", user_entry);
+                            printf("%.2lf mi is %.2lf km.\n", user_entry, m_to_k(user_entry));
+                            break;
                         }
-                } else if (input[0] == '5') {
+                    }
+                    else
+                    {
+                        exit_loop = true;
+                    }
+                }
+                else if (input[0] == '5')
+                {
                     printf("You chose 5: Quit\nGoodbye.\n");
                     exit_loop = true;
-                } else {
+                }
+                else
+                {
                     printf("Not a menu option.\n");
                 }
-            } else {
+            }
+            else
+            {
                 printf("Not a menu option.\n");
             }
         }
-        if (r == TOO_LONG) {
+        if (r == TOO_LONG)
+        {
             printf("Input entered was too long.\n");
         }
-        if (r == END_OF_INPUT) {
+        if (r == END_OF_INPUT)
+        {
             printf("No input entered. Exiting program.\n");
             exit_loop = true;
         }
-        if (exit_loop) {
+        if (exit_loop)
+        {
             break;
         }
     }
