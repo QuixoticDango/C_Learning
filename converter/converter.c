@@ -83,7 +83,7 @@ bool get_value(double *num) {
             break;
 
         case END_OF_INPUT:
-            printf("No input entered. Exiting program.\n");
+            printf("\nNo input entered. Exiting program.\n");
             return false;
         }
     }
@@ -132,51 +132,35 @@ int main(void) {
         bool exit_loop = false;
         if (r == SUCCESS) {
             if (input[1] == '\n') {
-                bool is_valid_num = false;
                 double user_entry;
-                switch (input[0]) {
-                    case '1':
-                        printf("You chose 1: Celsius to Fahrenheit\n");
-                        is_valid_num = get_value(&user_entry);
-                        break;
-                    case '2':
-                        printf("You chose 2: Fahrenheit to Celsius\n");
-                        is_valid_num = get_value(&user_entry);
-                        break;
-                    case '3':
-                        printf("You chose 3: Kilometers to miles\n");
-                        is_valid_num = get_value(&user_entry);
-                        break;
-                    case '4':
-                        printf("You chose 4: Miles to kilometers\n");
-                        is_valid_num = get_value(&user_entry);
-                        break;
-                    case '5':
-                        printf("You chose 5: Quit\nGoodbye.\n");
-                        exit_loop = true;
-                        break;
-                    default:
-                        printf("Not a menu option.\n");
-                        break;
-                }
-                if (!is_valid_num) {
-                    exit_loop = true;
-                } else {
-                    printf("User entered %.2lf.\n", user_entry);
+                if (get_value(&user_entry)) {
                     switch (input[0]) {
                         case '1':
+                            printf("You chose 1: Celsius to Fahrenheit and entered %lf.\n", user_entry);
                             printf("%.2lf°C is %.2lf°F.\n", user_entry, c_to_f(user_entry));
                             break;
                         case '2':
+                            printf("You chose 2: Fahrenheit to Celsius and entered %lf.\n", user_entry);
                             printf("%.2lf°F is %.2lf°C.\n", user_entry, f_to_c(user_entry));
                             break;
                         case '3':
+                            printf("You chose 3: Kilometers to miles and entered %lf.\n", user_entry);
                             printf("%.2lf km is %.2lf mi.\n", user_entry, k_to_m(user_entry));
                             break;
                         case '4':
+                            printf("You chose 4: Miles to kilometers and entered %lf.\n", user_entry);
                             printf("%.2lf mi is %.2lf km.\n", user_entry, m_to_k(user_entry));
                             break;
+                        case '5':
+                            printf("You chose 5: Quit\nGoodbye.\n");
+                            exit_loop = true;
+                            break;
+                        default:
+                            printf("Not a menu option.\n");
+                            break;
                     }
+                } else {
+                    exit_loop = true;
                 }
             } else {
                 printf("Not a menu option.\n");
