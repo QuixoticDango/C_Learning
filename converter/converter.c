@@ -8,29 +8,6 @@
 
 const double m_k_conv_factor = 1.609344;
 
-int select_conversion(void) {
-    long int selection = 0;
-    char input[4];
-    printf("What do you want to convert?\n");
-    printf("1: Celsius to Fahrenheit\n");
-    printf("2: Fahrenheit to Celsius\n");
-    printf("3: Kilometers to miles\n");
-    printf("4: Miles to kilometers\n");
-    
-    while (!(selection == 1 || selection == 2 || selection == 3 || selection == 4) && fgets(input, sizeof(input), stdin) != NULL) {
-        char *end;
-        errno = 0;
-        selection = strtol(input, &end, 10);
-        if (!(*end == '\n' || *end == '\0') || end == input) {
-            printf("not a whole number\n");
-        } else if (errno == ERANGE) {
-            printf("out of range\n");
-        }
-    }
-    
-    return selection;
-}
-
 double c_to_f(double c) {
     return c * 9.0 / 5.0 + 32.0;
 }
@@ -88,6 +65,30 @@ enum result read_line(char *line, size_t size) {
     return SUCCESS;
 }
 
+bool get_value(double *num) {
+    char value[100];
+    while (true) {
+        printf("Enter the value to be converted: ");
+        enum result r = read_line(value, sizeof(value));
+        switch (r) {
+        case SUCCESS:
+            if (parse_double(value, num)) {
+                return true;
+            }
+            printf("Invalid entry.\n");
+            break;
+
+        case TOO_LONG:
+            printf("Input is too long.\n");
+            break;
+
+        case END_OF_INPUT:
+            printf("No input entered. Exiting program.\n");
+            return false;
+        }
+    }
+}
+
 void run_tests(void) {
     assert(is_close_enough(c_to_f(0.0), 32.0));
     assert(is_close_enough(f_to_c(98.6), 37.0));
@@ -118,20 +119,78 @@ void run_tests(void) {
 
 int main(void) {
     run_tests();
-    char text[10];
-    enum result r = SUCCESS;
-    while (r != END_OF_INPUT) {
-        r = read_line(text, sizeof(text));
-        switch (r) {
-            case SUCCESS:
-                printf("Success\n");
-                break;
-            case TOO_LONG:
-                printf("Too long\n");
-                break;
-            case END_OF_INPUT:
-                printf("End of input\n");
-                break;
+
+    char input[100];
+    while (true) {
+        printf("What do you want to convert?\n");
+        printf("1: Celsius to Fahrenheit\n");
+        printf("2: Fahrenheit to Celsius\n");
+        printf("3: Kilometers to miles\n");
+        printf("4: Miles to kilometers\n");
+        printf("5: Quit\n");
+        enum result r = read_line(input, sizeof(input));
+        bool exit_loop = false;
+        if (r == SUCCESS) {
+            if (input[1] == '\n') {
+                bool is_valid_num = false;
+                double user_entry;
+                switch (input[0]) {
+                    case '1':
+                        printf("You chose 1: Celsius to Fahrenheit\n");
+                        is_valid_num = get_value(&user_entry);
+                        break;
+                    case '2':
+                        printf("You chose 2: Fahrenheit to Celsius\n");
+                        is_valid_num = get_value(&user_entry);
+                        break;
+                    case '3':
+                        printf("You chose 3: Kilometers to miles\n");
+                        is_valid_num = get_value(&user_entry);
+                        break;
+                    case '4':
+                        printf("You chose 4: Miles to kilometers\n");
+                        is_valid_num = get_value(&user_entry);
+                        break;
+                    case '5':
+                        printf("You chose 5: Quit\nGoodbye.\n");
+                        exit_loop = true;
+                        break;
+                    default:
+                        printf("Not a menu option.\n");
+                        break;
+                }
+                if (!is_valid_num) {
+                    exit_loop = true;
+                } else {
+                    printf("User entered %.2lf.\n", user_entry);
+                    switch (input[0]) {
+                        case '1':
+                            printf("%.2lf°C is %.2lf°F.\n", user_entry, c_to_f(user_entry));
+                            break;
+                        case '2':
+                            printf("%.2lf°F is %.2lf°C.\n", user_entry, f_to_c(user_entry));
+                            break;
+                        case '3':
+                            printf("%.2lf km is %.2lf mi.\n", user_entry, k_to_m(user_entry));
+                            break;
+                        case '4':
+                            printf("%.2lf mi is %.2lf km.\n", user_entry, m_to_k(user_entry));
+                            break;
+                    }
+                }
+            } else {
+                printf("Not a menu option.\n");
+            }
+        }
+        if (r == TOO_LONG) {
+            printf("Input entered was too long.\n");
+        }
+        if (r == END_OF_INPUT) {
+            printf("No input entered. Exiting program.\n");
+            exit_loop = true;
+        }
+        if (exit_loop) {
+            break;
         }
     }
     return 0;
